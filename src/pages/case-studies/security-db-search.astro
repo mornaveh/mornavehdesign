@@ -38,6 +38,11 @@ const widestFlow = Math.max(...flows.map((flow) => flow.width));
   accent="sage-soft"
   heroImage={`${base}/hero-mockup.png`}
   plainCta
+  screens={[
+    { src: `${base}/preview-exploration.png`, label: "Staying up to date with the latest vulnerabilities" },
+    { src: `${base}/preview-cve-search.png`, label: "Avoiding vulnerable, risky packages" },
+    { src: `${base}/preview-package-search.png`, label: "Finding healthy, up-to-date packages" },
+  ]}
   summary={{
     logo: `${base}/snyk-logo.webp`,
     logoAlt: "Snyk",
@@ -51,28 +56,6 @@ const widestFlow = Math.max(...flows.map((flow) => flow.width));
     workSteps: ["Problem definition", "Current state research", "Goal definition", "Flow mapping", "Final designs"],
   }}
 >
-  <Section id="final-designs-preview" eyebrow="Before diving in" title="Some of the final designs" background="sage-pale">
-    <div class="grid gap-10 md:grid-cols-2 md:items-start">
-      <Figure
-        src={`${base}/preview-exploration.png`}
-        alt="Browsing the latest vulnerabilities in a package manager"
-        caption="Staying up to date with the latest vulnerabilities discovered"
-      />
-      <div class="flex flex-col gap-10">
-        <Figure
-          src={`${base}/preview-cve-search.png`}
-          alt="Search results for a CVE, showing a single vulnerability result"
-          caption="Avoiding vulnerable, risky packages."
-        />
-        <Figure
-          src={`${base}/preview-package-search.png`}
-          alt="Package search results with health scores and status tags"
-          caption="Finding healthy and up-to-date packages to use."
-        />
-      </div>
-    </div>
-  </Section>
-
   <Section id="pain-points" eyebrow="Back to the start" title="Understanding the problems with the current state">
     <div>
     <div class="grid gap-16 md:grid-cols-[1fr_1.4fr] md:items-end">

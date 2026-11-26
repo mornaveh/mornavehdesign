@@ -16,6 +16,14 @@ const base = "/case-studies/ai-design-pipeline";
   heroImage={`${base}/hero-mockup.png`}
   heroImageClass="w-[50%]"
   plainCta
+  screensTitle="The output"
+  screens={[
+    { src: `${base}/prototype-devtools.png`, label: "Design, delivered in code" },
+    { src: `${base}/prototype-evaluation.png`, label: "Evaluation file for extra clarity" },
+    { src: `${base}/figma-designs.png`, label: "Figma designs from the design system" },
+    { src: `${base}/figma-handoff.png`, label: "Handoff section in the Figma file" },
+    { src: `${base}/figma-button-props.png`, label: "Same variants as the prototype" },
+  ]}
   summary={{
     logo: `${base}/snyk-logo.webp`,
     logoAlt: "Snyk",
@@ -32,11 +40,9 @@ const base = "/case-studies/ai-design-pipeline";
       "Rollout to PMs & designers",
       "Internal usability research"
     ],
+    note: "*Asset names, paths, and internal structures have been redacted/changed to protect the company's private information.",
   }}
 >
-  <p class="mt-10 text-xs text-muted">
-    *Asset names, paths, and internal structures have been redacted/changed to protect the company's private information.
-  </p>
 
   <Section id="how-it-works" title="How does it work?" background="sage-pale">
     <div class="grid gap-10 md:grid-cols-2 md:items-start">

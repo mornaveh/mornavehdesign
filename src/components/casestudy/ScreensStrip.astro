@@ -1,0 +1,119 @@
+---
+interface Props {
+  screens: { src: string; label: string }[];
+  background: string;
+  title?: string;
+}
+const { screens, background, title = "Final designs" } = Astro.props;
+---
+
+<section class="screens-strip mt-16 py-12" style={`background: ${background};`}>
+  <div class="mx-auto max-w-[1400px] px-6">
+  <p class="font-hand text-xl font-normal text-ink/60">{title}</p>
+  <div class="mt-4 flex snap-x items-start gap-5 overflow-x-auto pt-1 pb-4">
+    {
+      screens.map((s, i) => (
+        <button type="button" data-screen={i} class="group w-[300px] shrink-0 cursor-pointer snap-start text-left">
+          <div class="relative rounded-2xl transition group-hover:-translate-y-0.5 group-hover:shadow-lg">
+            <img
+              src={s.src}
+              alt={s.label}
+              loading="lazy"
+              class="aspect-[16/9] w-full rounded-2xl border border-border object-cover object-top"
+            />
+            <!-- always-visible enlarge hint (touch screens never see hover) -->
+            <span class="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-bg/90 text-ink transition-transform group-hover:scale-110">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-muted group-hover:text-ink">{s.label}</p>
+        </button>
+      ))
+    }
+  </div>
+  </div>
+</section>
+
+<dialog id="screens-viewer" class="screens-viewer">
+  <button type="button" data-viewer="close" class="viewer-btn right-4 top-4" aria-label="Close">×</button>
+  <button type="button" data-viewer="prev" class="viewer-btn left-4 top-1/2 -translate-y-1/2" aria-label="Previous screen">‹</button>
+  <button type="button" data-viewer="next" class="viewer-btn right-4 top-1/2 -translate-y-1/2" aria-label="Next screen">›</button>
+  <figure class="flex h-full flex-col items-center justify-center gap-3 px-16 py-10">
+    <img id="screens-viewer-img" alt="" class="max-h-[calc(100%-2.5rem)] max-w-full rounded-2xl outline outline-1 outline-white/15" />
+    <figcaption id="screens-viewer-label" class="text-sm text-white/70"></figcaption>
+  </figure>
+</dialog>
+
+<style>
+  /* same gap the site uses between two colored bands (see Section.astro) */
+  :global(.screens-strip ~ article > section:first-child) {
+    padding-top: 6rem;
+  }
+  /* full-screen, near-black so Leo's dark UI still has a visible edge */
+  .screens-viewer {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: none;
+    background: rgba(12, 11, 18, 0.85);
+  }
+  .viewer-btn {
+    position: absolute;
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .viewer-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+  }
+</style>
+
+<script define:vars={{ screens }}>
+  const dialog = document.getElementById("screens-viewer");
+  const img = document.getElementById("screens-viewer-img");
+  const label = document.getElementById("screens-viewer-label");
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + screens.length) % screens.length;
+    img.src = screens[current].src;
+    img.alt = screens[current].label;
+    label.textContent = `${screens[current].label}  (${current + 1}/${screens.length})`;
+  };
+
+  document.querySelectorAll("[data-screen]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      show(Number(btn.dataset.screen));
+      dialog.showModal();
+    }),
+  );
+
+  dialog.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-viewer]")?.dataset.viewer;
+    if (action === "prev") show(current - 1);
+    else if (action === "next") show(current + 1);
+    // close button, or a click on the dark area around the image
+    else if (action === "close" || e.target === dialog || e.target.tagName === "FIGURE") dialog.close();
+  });
+
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+</script>

@@ -25,6 +25,8 @@
   --color-rose-pale: #fff1f2;
   --color-sage-pale: #ecf6f0;
   --color-amber-pale: #fcf3e4;
+  /* neutral band behind the case-study screens strip; never clashes with the pale section colors */
+  --color-ink-wash: #f4f4f6;
 
   /* one family for everything on the site; kept as three token names since
      markup already distinguishes display/body/accent usage by weight & style */
